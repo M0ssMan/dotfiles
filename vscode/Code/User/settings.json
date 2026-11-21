@@ -1,15 +1,25 @@
 {
+  // Disable displaying the file path and symbol of currently selected item
   "breadcrumbs.enabled": false,
-  "editor.autoIndent": false,
+  // The editor never inserts indentation automatically.
+  // Pressing Enter simply moves the cursor to column 1 of the next line
+  "editor.autoIndent": "none",
+  // Disables automatic detection of indentation settings to maintain consistent formatting
+  // This ensures that vs uses your specified tab size and indentation rather than the file's existing formatting
   "editor.detectIndentation": false,
+  // Disable the minimap to reduce distractions and improve performance
   "editor.minimap.enabled": false,
+  // Displays a vertical line at the 80-character mark to help maintain code readability and adhere to style guidelines
   "editor.rulers": [
       80
   ],
+  // Always highlights the first suggestion in the autocomplete dropdown.
   "editor.suggestSelection": "first",
+  // Sets the number of spaces per indentation level to 2.
   "editor.tabSize": 2,
   "editor.tokenColorCustomizations": {
       "textMateRules": [
+          // I think I added this to make true and false or numbers all the same color, will have to test.
           {
               "name": "Built-in constant",
               "scope": "constant.language",
@@ -17,6 +27,7 @@
                   "foreground": "#c678dd"
               }
           },
+          // Customizes THIS keyword to be bold and have a specific color, enhancing its visibility in the code.
           {
               "name": "Language Variable",
               "scope": "variable.language",
@@ -27,21 +38,34 @@
           }
       ]
   },
+  // Disables pressing one tab and adding additional spaces to match the detected current indentation level
+  // This ensures that pressing tab always inserts a single tab.
   "editor.useTabStops": false,
+  // Adds a newline at the end of files when saving. Common pattern used.
   "files.insertFinalNewline": true,
+  // Removes any trailing whitespace from lines when saving files.
   "files.trimTrailingWhitespace": true,
-  "search.location": "panel",
+  // Unlocks workbench colorCustomizations to allow for custom color themes and adjustments.
   "window.titleBarStyle": "custom",
   "workbench.colorCustomizations": {
+      // Controls the background color of currently selected brackets in the editor.
       "editorBracketMatch.background": "#fb09c7",
+      // Controls the border color of currently selected brackets in the editor.
       "editorBracketMatch.border": "#ffffff",
+      // Controls the color of information squiggles (underlines) in the code editor
       "editorInfo.foreground": "#cccccc",
-      "editorOverviewRuler.addedForeground": "#1d8a02",
-      "editorOverviewRuler.warningForeground": "#958b14",
+      // Controls the color of warning squiggly underlines in the code editor.
       "editorWarning.foreground": "#e2cf03",
+      // Sets the color of the marker in the overview ruler (the vertical scrollbar area) that indicates added lines
+      "editorOverviewRuler.addedForeground": "#1d8a02",
+      // Sets the color of the warning tick marks displayed inside the overview ruler (the vertical bar area)
+      "editorOverviewRuler.warningForeground": "#958b14",
+      // Controls the text (foreground) color of items containing warnings inside lists and trees (like file explorer)
       "list.warningForeground": "#958b14"
   },
+  // Adds a colored top border to any open editor tab that has unsaved changes
   "workbench.editor.highlightModifiedTabs": true,
+  // Stops the Welcome tab from opening automatically whenever you launch the editor
   "workbench.startupEditor": "none",
   "workbench.colorTheme": "One Monokai"
 }
