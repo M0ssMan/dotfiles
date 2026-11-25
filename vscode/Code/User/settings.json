@@ -1,9 +1,6 @@
 {
   // Disable displaying the file path and symbol of currently selected item
   "breadcrumbs.enabled": false,
-  // The editor never inserts indentation automatically.
-  // Pressing Enter simply moves the cursor to column 1 of the next line
-  "editor.autoIndent": "none",
   // Disables automatic detection of indentation settings to maintain consistent formatting
   // This ensures that vs uses your specified tab size and indentation rather than the file's existing formatting
   "editor.detectIndentation": false,
@@ -45,6 +42,11 @@
   "files.insertFinalNewline": true,
   // Removes any trailing whitespace from lines when saving files.
   "files.trimTrailingWhitespace": true,
+  // Associates files with .plist extension to be treated as XML files,
+  // for proper syntax highlighting (added for Swift development).
+  "files.associations": {
+      "*.plist": "xml"
+  },
   // Unlocks workbench colorCustomizations to allow for custom color themes and adjustments.
   "window.titleBarStyle": "custom",
   "workbench.colorCustomizations": {
