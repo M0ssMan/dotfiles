@@ -1,6 +1,7 @@
 # dotfiles
 
 ## Required Installations
+* A Nerd Font (used FiraCode initially)
 * Starship
 * Eza
 * zsh-autosuggestions
