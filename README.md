@@ -1,32 +1,10 @@
 # dotfiles
 
-**NOTE:** I've given up trying to maintain two versions of dotfiles. It was just too much work trying to sync them and deal with merge conflicts.
-I think it is easier to just manually transfer over changes I need at this point.
-
-## Git Sync Commands
-
-For use on work computers use the "g" commands
-
-To make changes to upstream master use `upmaster` branch and `git gpush`
-
-To make changes to work repo make changes in `master` branch and `git gpush`
-
-Note that `git gpush` is a force push onto work repo since it rebases (re-orgs history and hashes) master(work)
-onto upstream(personal)
-
-`git gpull` to get changes for both upstream and work repo. This will destroy any local changes in master
-
-Note Work repo may not have upstream changes
-if upstream was changed without the `gpush` command. In that case master should be rebased with the
-`git checkout master` and then `git rebase upmaster` then `git push --force origin master`
-
-Making changes on personal computers should follow the regular `push` and `pull` on master
-
-## Git Auth
-
-SSH was too confusing and might not be ideal for work scenario.
-Instead I'm using a [locally stored](https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage) [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
-That storage setting is set in the local .gitconfig file for the specific dotfiles repo. NOT stored in the ~/.gitconfig file
+## Required Installations
+* Starship
+* Eza
+* zsh-autosuggestions
+* zsh-syntax-highlighting
 
 ## Using Stow
 
@@ -92,3 +70,9 @@ following code in work's .bashrc
 ```
 source ./dotfiles/bash/.bashrc
 ```
+
+## Git Auth
+
+SSH was too confusing and might not be ideal for work scenario.
+Instead I'm using a [locally stored](https://git-scm.com/book/en/v2/Git-Tools-Credential-Storage) [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+That storage setting is set in the local .gitconfig file for the specific dotfiles repo. NOT stored in the ~/.gitconfig file
