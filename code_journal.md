@@ -50,7 +50,13 @@ Use GitHub UI to create Pull Requests. When creating PRs remember to:
 
 ### Vim
 
-How to open a split panel
+#### Copy text from one file to another
+
+Open the two files (with vertcial spacing)
+
+`vim -O /path/to/file-1.txt /alt/path/file-2.txt`
+
+How to open a split panel when already in vim
 
 `:vsplit /path/to/your/file-2.txt`
 
