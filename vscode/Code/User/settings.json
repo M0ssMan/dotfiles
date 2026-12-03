@@ -1,9 +1,14 @@
 {
   // Disable displaying the file path and symbol of currently selected item
   "breadcrumbs.enabled": false,
+  // In order to be shared by work profiles I'm commenting out indentation rules
+  // I can override (per directory etc) using the EditorConfig extension if I want
+
   // Disables automatic detection of indentation settings to maintain consistent formatting
   // This ensures that vs uses your specified tab size and indentation rather than the file's existing formatting
-  "editor.detectIndentation": false,
+  //"editor.detectIndentation": false,
+  // Sets the number of spaces per indentation level to 2.
+  // "editor.tabSize": 2,
   // Disable the minimap to reduce distractions and improve performance
   "editor.minimap.enabled": false,
   // Displays a vertical line at the 80-character mark to help maintain code readability and adhere to style guidelines
@@ -12,8 +17,6 @@
   ],
   // Always highlights the first suggestion in the autocomplete dropdown.
   "editor.suggestSelection": "first",
-  // Sets the number of spaces per indentation level to 2.
-  "editor.tabSize": 2,
   "editor.tokenColorCustomizations": {
       "textMateRules": [
           // I think I added this to make true and false or numbers all the same color, will have to test.
@@ -42,10 +45,14 @@
   "files.insertFinalNewline": true,
   // Removes any trailing whitespace from lines when saving files.
   "files.trimTrailingWhitespace": true,
-  // Associates files with .plist extension to be treated as XML files,
-  // for proper syntax highlighting (added for Swift development).
+  // Hard codes files associations to certain file patterns so VS code properly
+  // has syntax highlighting
   "files.associations": {
-      "*.plist": "xml"
+      // Treats .plist extensions as XML files,
+      // for proper syntax highlighting (added for Swift development).
+      "*.plist": "xml",
+      ".zprofile-*": "shellscript",
+      ".gitconfig-*": "ini",
   },
   // Unlocks workbench colorCustomizations to allow for custom color themes and adjustments.
   "window.titleBarStyle": "custom",
@@ -69,5 +76,24 @@
   "workbench.editor.highlightModifiedTabs": true,
   // Stops the Welcome tab from opening automatically whenever you launch the editor
   "workbench.startupEditor": "none",
-  "workbench.colorTheme": "One Monokai"
+  "workbench.colorTheme": "One Monokai",
+  // Overrides global settings for which engine is formatting a json file if you choose
+  // "Format Document" option. I think this was used to properly format some JSON
+  // The reason I think I needed the override was due to having prettier be the global
+  // formatter and it incorrectly formatting the JSON
+   "[json]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+   },
+   // This setting prevents the github PullReqests extension from automatically
+   // pulling the latest changes when you check out a pull request branch.
+   // Also prevents getting the "This branch is out of date, pull?" style prompt
+   "githubPullRequests.pullBranch": "never",
+   // Enables the VS code Source Control menu to offer Push (Force) and related commands,
+   // and the sync/push actions can use force when needed. By default "--force-with-lease" is used
+   "git.allowForcePush": true,
+   // Order of prefernce for fonts used
+   "editor.fontFamily": "'Fira Code', Consolas, 'Courier New', monospace",
+   // Allow usage of the fun combined / special characters for coding etc
+   // Only used on fonts that support it
+   "editor.fontLigatures": true,
 }
