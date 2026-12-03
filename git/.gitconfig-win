@@ -4,4 +4,7 @@
 	keepBackup = false
 [mergetool "meld"]
 	prompt = false
-	path = "C:/Users/mwoodmansee/AppData/Local/Programs/Meld/meld.exe"
+# This was needed for windows but I'm not sure this will be needed for the WSL version
+# So I just need to wait until I have a conflict and need to resovle and then I can
+# Test is out
+#	path = "C:/Users/mwoodmansee/AppData/Local/Programs/Meld/meld.exe"
