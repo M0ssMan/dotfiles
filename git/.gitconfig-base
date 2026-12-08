@@ -1,9 +1,14 @@
+[push]
+  # This settings allows it so that, if you have a local branch that does *NOT* have the equivalent upstream branch
+  # already in the remote repository, Git will automatically create the upstream tracking branch and push to it.
+  # Without this setting, Git errors out due to no upstream branch
+  autoSetupRemote = true
 [merge]
-	tool = meld
+  tool = meld
 [mergetool]
-	keepBackup = false
+  keepBackup = false
 [mergetool "meld"]
-	prompt = false
+  prompt = false
 [alias]
   go = switch
   gob = switch -c
