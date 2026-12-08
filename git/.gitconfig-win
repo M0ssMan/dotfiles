@@ -1,9 +1,3 @@
-[merge]
-	tool = meld
-[mergetool]
-	keepBackup = false
-[mergetool "meld"]
-	prompt = false
 # This was needed for windows but I'm not sure this will be needed for the WSL version
 # So I just need to wait until I have a conflict and need to resovle and then I can
 # Test is out

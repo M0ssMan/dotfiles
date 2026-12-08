@@ -1,3 +1,9 @@
+[merge]
+	tool = meld
+[mergetool]
+	keepBackup = false
+[mergetool "meld"]
+	prompt = false
 [alias]
   go = switch
   gob = switch -c
