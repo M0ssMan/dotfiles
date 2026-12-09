@@ -1,7 +1,7 @@
 [push]
   # This settings allows it so that, if you have a local branch that does *NOT* have the equivalent upstream branch
   # already in the remote repository, Git will automatically create the upstream tracking branch and push to it.
-  # Without this setting, Git errors out due to no upstream branch
+  # Without this setting, Git errors out on a "git push" due to no upstream branch
   autoSetupRemote = true
 [merge]
   tool = meld
@@ -22,6 +22,8 @@
   uncommit = reset HEAD~1
   cleanup-preview = "!git branch --merged develop | grep -Ev '^\\*|^\\s*(master|main|develop|staging)$'"
   cleanup = "!git branch --merged develop | grep -Ev '^\\*|^\\s*(master|main|develop|staging)$' | xargs git branch -d"
+  fpush = push --force-with-lease
+  fpull = "!git fetch && git reset --hard @{u}"
   stepdown = reset HEAD
   showbr = !git branch | grep -v 'develop\\|master\\|\\*'
   stuff = stash --keep-index -u
