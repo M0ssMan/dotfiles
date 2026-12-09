@@ -1,0 +1,17 @@
+# Load all .zsh files from the zsh directory
+
+# Work example
+if [ -d "$HOME/dev/dotfiles/zsh" ]; then
+  for config_file in "$HOME/dev/dotfiles/zsh/"*.zsh(N); do
+    source "$config_file"
+  done
+  unset config_file
+fi
+
+# Home example
+if [ -d "$HOME/Code/dotfiles/zsh" ]; then
+  for config_file in "$HOME/Code/dotfiles/zsh/"*.zsh(N); do
+    source "$config_file"
+  done
+  unset config_file
+fi
