@@ -30,10 +30,3 @@
   count = rev-list --count HEAD
   # The command below is superseded by uncommit. I'm saving the following command just as an example of how to use arguments.
   # back = !sh -c 'git reset HEAD~$1' -
-  # This pushes local upmaster branch to remote upstream master branch,
-  # then rebases any upmaster changes onto local master (ie: work specific branch)
-  # and then FORCE pushes the local master branch to the work remote master branch
-  # gpush = !git push upstream upmaster:master && git checkout master && git rebase upmaster && git push --force origin master
-  # FORCE pulls work remote master branch wiping any local changes
-  # Also pulls upstream master changes
-  # gpull = !git checkout upmaster && git pull upstream master && git checkout master && git fetch origin master && git reset --hard origin/master
