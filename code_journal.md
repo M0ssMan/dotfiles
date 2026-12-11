@@ -76,4 +76,28 @@ Paste
 
 `p`
 
+## Linux
+
+### Groups
+
+The template is
+
+```
+groupname:password:GID:member1,member2,...
+```
+
+An example
+
+```
+mycoolgroup:x:1002:alice,bob
+```
+
+Explanations
+
+* groupname: the name of the group
+* password: usually x, meaning the (rarely used) group password is stored in /etc/gshadow
+* GID: the numeric group ID
+* members: comma-separated list of users who are secondary members (no spaces)
+
+
 
