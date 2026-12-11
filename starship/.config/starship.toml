@@ -5,6 +5,7 @@ format = """
 [](red)\
 $os\
 $username\
+$hostname\
 [](bg:peach fg:red)\
 $directory\
 [](bg:yellow fg:peach)\
@@ -22,7 +23,7 @@ $kotlin\
 $haskell\
 $python\
 [](fg:green bg:sapphire)\
-$conda\
+${custom.date}\
 [](fg:sapphire bg:lavender)\
 $time\
 [ ](fg:lavender)\
@@ -32,7 +33,7 @@ $line_break\
 $line_break\
 $character"""
 
-palette = 'catppuccin_mocha'
+palette = 'catppuccin_macchiato'
 
 [os]
 disabled = false
@@ -42,7 +43,8 @@ style = "bg:red fg:crust"
 Windows = " "
 Ubuntu = "󰕈 "
 SUSE = " "
-Raspbian = "󰐿 "
+#Raspbian = "󰐿 "
+Raspbian = "󱁄 "
 Mint = "󰣭 "
 Macos = "󰀵 "
 Manjaro = " "
@@ -97,9 +99,9 @@ format = '[(● $all_status)]($style)'
 # The "\u200B" is a non-space character.  This is used as a workaround
 # Currently the git_status format is a conditional render so the dot only renders
 # if any of the below variables are a populated string. We want the dot to render
-# but not any of the individual strings (since we want the dot to indicate all 
+# but not any of the individual strings (since we want the dot to indicate all
 # of the status) the workaroudn is the non-space character so it doesn't render
-# but registers as a non-empty string 
+# but registers as a non-empty string
 conflicted = "\u200B"
 untracked = "\u200B"
 modified = "\u200B"
@@ -171,6 +173,14 @@ symbol = ""
 style = "bg:green"
 format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:crust bg:green)]($style)'
 
+[hostname]
+ssh_only = false
+ssh_symbol = " "
+style = "bg:red fg:white"
+#format = '[ [@](fg:blue bg:red)$hostname $ssh_symbol ]($style)'
+format = '[ $hostname $ssh_symbol ]($style)'
+disabled = false
+
 [docker_context]
 symbol = ""
 style = "bg:sapphire"
@@ -182,9 +192,17 @@ style = "fg:crust bg:sapphire"
 format = '[$symbol$environment ]($style)'
 ignore_base = false
 
+[custom.date]
+#command = "date +%F"
+command = "date +%m/%d"
+when = true
+format = "[ 󰃭 $output ]($style)"
+style = "bg:sapphire fg:crust"
+
 [time]
 disabled = false
 time_format = "%R"
+# time_format = "%m/%d %H:%M"
 style = "bg:lavender"
 format = '[[  $time ](fg:crust bg:lavender)]($style)'
 
@@ -237,6 +255,7 @@ surface0 = "#313244"
 base = "#1e1e2e"
 mantle = "#181825"
 crust = "#11111b"
+white = "#dddddd"
 
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
