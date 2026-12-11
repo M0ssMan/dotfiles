@@ -20,6 +20,8 @@ unsetopt SHARE_HISTORY      # don't pull other sessions' commands into this one
 # Aliases
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -l --icons --group-directories-first --git'
+alias lla='eza -l -a --icons --group-directories-first --git'
 alias la='eza -a --icons --group-directories-first --git'
 alias lt='eza --tree --level=2 --icons'
+alias lta='eza -a --tree --level=2 --icons'
 eval "$(starship init zsh)"
