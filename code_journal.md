@@ -100,4 +100,44 @@ Explanations
 * members: comma-separated list of users who are secondary members (no spaces)
 
 
+## Terminal
 
+### Copy over ssh
+
+You can easily copy files over computers connected by ssh
+
+
+| Task	| Command Example |
+|-------|-----------------|
+| Local file to remote server   |	`scp file.txt user@192.168.1.10:/remote/directory/`            |
+| Remote file to local machine  |	`scp user@192.168.1.10:/remote/file.txt /local/directory/`     |
+| Remote file to current folder |	`scp user@192.168.1.10:/remote/file.txt .`                     |
+| Copy an entire directory      |	`scp -r /local/folder user@192.168.1.10:/remote/directory/`    |
+| Copy multiple files           |	`scp file1.txt file2.txt user@192.168.1.10:/remote/directory/` |
+| Between two remote servers    |	`scp user1@host1:/file.txt user2@host2:/directory/`            |
+
+### Shebangs
+
+The differences between `#!/bin/sh` and `#!/usr/bin/env bash`
+
+`#!/bin/sh`
+
+This command runs the hardcoded value for whatever the OS has decided lives there
+This does NOT mean the default shell for the OS. For example MacOS now uses
+zsh by default but when running that shebang you get the MacOS Bash version
+which is like some POSIX compliant Bash 3.x version. For Debian and Ubuntu
+it is Dash
+
+`#!/usr/bin/env bash`
+
+This looks specifically for Bash in the OS. It uses `env` to search your `$PATH`
+for bash and run it. It guarantees the script runs under Bash, so you can use
+Bash features freely.  Doesn't depend on Bash living at `/bin/bash`.
+One important thing to note. Bash version is actually important here.
+Some of the more advanced syntax for Bash (ie: readarray, etc) is only available
+on later Bash versions (ie: 4 or 5)
+
+### Compatibility
+
+Seems like any thing with reasonably complex logic you might better running
+Python instead.
