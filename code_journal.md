@@ -120,10 +120,10 @@ You can easily copy files over computers connected by ssh
 
 The differences between `#!/bin/sh`, `#!/usr/bin/env bash` and `#!/bin/bash`
 
-[!NOTE]
-Bash is a superset of POSIX compatible commands
-So any other any script that strictly adheres to POSIX compatibility can run
-in Bash but not every Bash script can run in any POSIX compatible shell
+> [!NOTE]
+> Bash is a superset of POSIX compatible commands
+> So any other any script that strictly adheres to POSIX compatibility can run
+> in Bash but not every Bash script can run in any POSIX compatible shell
 
 `#!/bin/sh`
 
