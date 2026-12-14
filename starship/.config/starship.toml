@@ -91,7 +91,8 @@ format = '[[ $symbol $branch ](fg:crust bg:yellow)]($style)'
 
 [git_status]
 style = "fg:crust bg:yellow"
-format = '[(● $all_status)]($style)'
+format = '([● $all_status]($style))([$ahead_behind]($style))'
+# format = '[(● $all_status)]($style)'
 # format = '[● ]($style)'
 # style = 'bold red'
 # format = '[[($all_status$ahead_behind )](fg:crust bg:yellow)]($style)'
@@ -103,16 +104,19 @@ format = '[(● $all_status)]($style)'
 # but not any of the individual strings (since we want the dot to indicate all
 # of the status) the workaroudn is the non-space character so it doesn't render
 # but registers as a non-empty string
-conflicted = "\u200B"
+conflicted = "\uf071"
+#conflicted = "\u200B"
 untracked = "\u200B"
 modified = "\u200B"
 staged = "\u200B"
 renamed = "\u200B"
 deleted = "\u200B"
 stashed = ""
-ahead = ""
-behind = ""
-diverged = ""
+#ahead = ""
+#behind = ""
+ahead = "⇡"
+behind = "⇣"
+diverged = "⇕"
 
 [nodejs]
 # symbol = ""
