@@ -118,15 +118,31 @@ You can easily copy files over computers connected by ssh
 
 ### Shebangs
 
-The differences between `#!/bin/sh` and `#!/usr/bin/env bash`
+The differences between `#!/bin/sh`, `#!/usr/bin/env bash` and `#!/bin/bash`
+
+[!NOTE]
+Bash is a superset of POSIX compatible commands
+So any other any script that strictly adheres to POSIX compatibility can run
+in Bash but not every Bash script can run in any POSIX compatible shell
 
 `#!/bin/sh`
 
 This command runs the hardcoded value for whatever the OS has decided lives there
 This does NOT mean the default shell for the OS. For example MacOS now uses
-zsh by default but when running that shebang you get the MacOS Bash version
-which is like some POSIX compliant Bash 3.x version. For Debian and Ubuntu
-it is Dash
+zsh when opnening up a terminal but when running that shebang you get the MacOS
+Bash version which is like some POSIX compliant Bash 3.x version.
+For Debian and Ubuntu it is Dash
+
+This genrally means give me whatever shell and
+my script should be strictly POSIX compatible because I don't know
+what I'm getting (whatever is at `/bin/sh`)
+
+If you use any Bash specific syntax like `pipefail`, arrays, or `[[ ]]`,
+the script may work on one machine (where sh is bash) and
+fail on another (where sh is dash).
+
+By contrast, `#!/bin/bash` names a specific program, so you get bash features,
+but you also require that bash be installed at that path.
 
 `#!/usr/bin/env bash`
 
@@ -136,6 +152,11 @@ Bash features freely.  Doesn't depend on Bash living at `/bin/bash`.
 One important thing to note. Bash version is actually important here.
 Some of the more advanced syntax for Bash (ie: readarray, etc) is only available
 on later Bash versions (ie: 4 or 5)
+
+`#!/bin/bash`
+
+Much like the above version however it only looks for Bash at that directory
+location
 
 ### Compatibility
 
