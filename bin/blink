@@ -1,0 +1,296 @@
+#!/usr/bin/env bash
+
+# Purpose: look at each directory ONE level below a root directory, and if it
+# contains a `bin` directory, symlink every file in it into ~/.local/bin.
+# Conflicting names are reported and skipped rather than overwritten.
+#
+# Usage:
+#   blink                   # root = two directory levels above this script
+#   blink --root=/some/dir
+#   blink -n                # dry run: show what would happen, change nothing
+#   blink -h                # show help
+#
+# Exit status: 0 = success, 1 = bad usage or error, 2 = finished but conflicts were found.
+
+# Safety options:
+#   -e          exit immediately if any command fails
+#   -u          treat use of an unset variable as an error
+#   -o pipefail a pipeline fails if any command in it fails, not just the last one
+set -euo pipefail
+
+# Make a glob that matches nothing expand to nothing (instead of the literal
+# pattern text). Without this, an empty directory would make "*" stay as "*".
+shopt -s nullglob
+
+# Define a function that prints help text; we call it for -h and for bad input.
+usage() {
+    # Print the usage line; $0 is how the script was invoked, basename trims the path.
+    echo "Usage: $(basename "$0") [--root=DIR] [-n|--dry-run]"
+    # Describe the root option.
+    echo "  --root=DIR       Directory whose immediate subdirectories are checked for a bin/ folder."
+    # Describe the default behaviour when no root is passed.
+    echo "                   Default: two directory levels above this script."
+    # Describe the dry-run option.
+    echo "  -n, --dry-run    Show what would be linked without changing anything."
+    # Describe the help option.
+    echo "  -h, --help       Show this help."
+}
+
+# Start the root empty; if the user passes one it gets filled in, otherwise we
+# compute the default from the script's location further down.
+ROOT_DIR=""
+
+# Dry-run switch: 0 = really make changes, 1 = only report what would happen.
+DRY_RUN=0
+
+# Loop while there are command-line arguments left to process ($# is the count).
+while [[ $# -gt 0 ]]; do
+    # Look at the current argument and choose a branch based on its value.
+    case "$1" in
+        # Matches the "--root=DIR" form (value attached with an equals sign).
+        --root=*)
+            # Strip the "--root=" prefix from the argument, leaving just the path.
+            ROOT_DIR="${1#--root=}"
+            # Remove this one argument from the list.
+            shift
+            ;;
+        # Matches a request for a dry run.
+        -n|--dry-run)
+            # Turn the dry-run switch on.
+            DRY_RUN=1
+            # Remove this one argument from the list.
+            shift
+            ;;
+        # Matches a request for help.
+        -h|--help)
+            # Print the help text.
+            usage
+            # Exit successfully; asking for help isn't an error.
+            exit 0
+            ;;
+        # Anything else is an unrecognised argument.
+        *)
+            # Report the offending argument on stderr.
+            echo "Error: unknown argument: $1" >&2
+            # Show the usage text on stderr.
+            usage >&2
+            # Exit with a failure status.
+            exit 1
+            ;;
+
+    esac
+
+done
+
+# Expand a leading "~" to $HOME. Using something like
+# `--root=~/sure` (or a quoted path) the script receives the
+# literal text "~/sure", so we handle it ourselves. "~otheruser/..." is not expanded.
+# Test the root against two patterns: exactly "~", or "~/" followed by anything.
+case "$ROOT_DIR" in
+    # The quotes make "~" match a literal tilde instead of being expanded by the shell.
+    "~"|"~/"*)
+        # ${ROOT_DIR#"~"} strips the leading literal "~", leaving "" or "/sure";
+        # putting $HOME in front of that gives the full path.
+        ROOT_DIR="$HOME${ROOT_DIR#"~"}"
+        ;;
+esac
+
+# -z is true for an empty string: no root was passed, so use the default.
+if [[ -z "$ROOT_DIR" ]]; then
+    # Start with the path this script was invoked as.
+    SCRIPT_PATH="${BASH_SOURCE[0]}"
+
+    # While that path is a symlink, follow it. This is a portable replacement
+    # for `readlink -f`, which older macOS versions don't support.
+    while [[ -L "$SCRIPT_PATH" ]]; do
+        # Remember the directory containing the symlink, as an absolute path.
+        link_dir="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+        # Read where the symlink points (one hop only).
+        SCRIPT_PATH="$(readlink "$SCRIPT_PATH")"
+        # If the target was a relative path, make it absolute by prefixing
+        # the directory the symlink lived in.
+        [[ "$SCRIPT_PATH" != /* ]] && SCRIPT_PATH="$link_dir/$SCRIPT_PATH"
+    done
+
+    # Get the real, absolute directory containing the script (-P resolves symlinks in the path).
+    SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd -P)"
+    # Default root: two levels above the script's directory.
+    ROOT_DIR="$SCRIPT_DIR/../.."
+fi
+
+# Check that the chosen root really is an existing directory.
+if [[ ! -d "$ROOT_DIR" ]]; then
+    # Report the problem on stderr.
+    echo "Error: root directory does not exist: $ROOT_DIR" >&2
+    # Exit with a failure status.
+    exit 1
+fi
+
+# Normalise the root into a clean absolute path (handles "..", relative
+# paths, and symlinks). The subshell means our own working directory is unchanged.
+ROOT_DIR="$(cd "$ROOT_DIR" && pwd -P)"
+
+# The destination where symlinks will be created.
+TARGET_DIR="$HOME/.local/bin"
+
+# In a dry run, every action message gets this prefix so it's obvious nothing really happened.
+if [[ $DRY_RUN -eq 1 ]]; then
+    # Prefix used for dry-run messages.
+    PREFIX="[dry-run] "
+# Not a dry run: no prefix needed.
+else
+    PREFIX=""
+fi
+
+# Make sure the destination directory exists.
+if [[ $DRY_RUN -eq 1 ]]; then
+    # In a dry run, only announce the creation if the directory is missing.
+    [[ -d "$TARGET_DIR" ]] || echo "${PREFIX}would create $TARGET_DIR"
+# Real run: actually create it.
+else
+    # -p means no error if it already exists, and parent directories are created as needed.
+    mkdir -p "$TARGET_DIR"
+fi
+
+# Tell the user which directory is being scanned.
+echo "Root directory: $ROOT_DIR"
+
+# Two parallel arrays: names[i] is the filename and sources[i] is its full path.
+# We collect everything first so we can detect duplicate names before linking anything.
+names=()
+sources=()
+
+# PASS 1: gather candidates.
+# Loop over every directory directly inside ROOT_DIR. The trailing "/" in the
+# glob makes it match directories only. This is the "one level down" step.
+# (Hidden directories starting with "." are not matched by "*".)
+for dir in "$ROOT_DIR"/*/; do
+    # Build the path of the would-be `bin` directory inside this subdirectory.
+    # $dir already ends in "/", so we simply append "bin".
+    bin_dir="${dir}bin"
+
+    # If `bin` doesn't exist as a directory here, skip to the next subdirectory.
+    [[ -d "$bin_dir" ]] || continue
+
+    # -ef is true when both paths point to the same file/directory. This stops us
+    # from linking ~/.local/bin into itself if the root happens to contain it.
+    [[ "$bin_dir" -ef "$TARGET_DIR" ]] && continue
+
+    # Report which bin directory is being processed.
+    echo "Found: $bin_dir"
+
+    # Loop over everything directly inside the bin directory (no recursion).
+    for file in "$bin_dir"/*; do
+        # Only handle regular files (-f) or symlinks (-L); skip subdirectories
+        # and other special entries.
+        [[ -f "$file" || -L "$file" ]] || continue
+
+        # Record the bare filename, e.g. "/a/b/bin/tool" -> "tool".
+        names+=("$(basename "$file")")
+        # Record the full path of the file, at the same index as its name.
+        sources+=("$file")
+    done
+done
+
+# How many candidate files were found in total.
+total=${#names[@]}
+
+# Counters for the summary. Plain arithmetic assignment is used (not ((x++)))
+# because ((x++)) returns a failure status when x is 0, which would trip `set -e`.
+linked=0
+skipped=0
+conflicts=0
+
+# PASS 2: decide what to do with each candidate.
+for (( i = 0; i < total; i++ )); do
+    # The name of the current candidate.
+    name="${names[$i]}"
+    # Where the current candidate lives.
+    src="${sources[$i]}"
+    # Where its symlink would go.
+    dest="$TARGET_DIR/$name"
+
+    # CONFLICT TYPE 1: the same filename appears in more than one bin directory.
+    # Assume no duplicate until we find one.
+    dup=0
+    # Compare against every other candidate.
+    for (( j = 0; j < total; j++ )); do
+        # A different entry (j != i) with the same name means a duplicate.
+        if [[ $j -ne $i && "${names[$j]}" == "$name" ]]; then
+            # Remember that this name is duplicated.
+            dup=1
+            break
+        fi
+    done
+
+    # If it's a duplicate, skip every copy: we can't know which one the user wants.
+    if [[ $dup -eq 1 ]]; then
+        # Report the conflict, naming this particular source.
+        echo "CONFLICT: '$name' exists in multiple bin directories; skipping $src"
+        # Count it.
+        conflicts=$((conflicts + 1))
+        continue
+    fi
+
+    # If the destination is already a symlink to this exact file, there's nothing to do.
+    if [[ -L "$dest" && "$dest" -ef "$src" ]]; then
+        # Report that it's already in place.
+        echo "  ok (already linked): $name"
+        # Count it as skipped.
+        skipped=$((skipped + 1))
+        continue
+    fi
+
+    # If the destination is a symlink whose target no longer exists, it's stale and safe to replace.
+    if [[ -L "$dest" && ! -e "$dest" ]]; then
+        # Tell the user a broken link will be replaced.
+        echo "  note: replacing broken symlink $dest"
+    # CONFLICT TYPE 2: something else already occupies the destination
+    # (a real file, or a symlink pointing at a different, working target).
+    elif [[ -L "$dest" || -e "$dest" ]]; then
+        # Report the conflict and what is blocking us.
+        echo "CONFLICT: $dest already exists and is not a link to $src; skipping"
+        # Count it.
+        conflicts=$((conflicts + 1))
+        continue
+    fi
+
+    # In a dry run, only describe the link that would be made.
+    if [[ $DRY_RUN -eq 1 ]]; then
+        # Show the planned link.
+        echo "  ${PREFIX}would link $name -> $src"
+    # Real run: create the link.
+    else
+        # Create a symbolic link at ~/.local/bin/<name> pointing to the file.
+        #   -s  (--symbolic) make a symbolic link. Without the "s" the link is
+        #       a hardlink (rarely ever needed)
+        #   -f  (--force) remove any existing destination file or symlink before creating the new link.
+        #   -n  (--no-dereference) treats an existing symlink to a directory as a plain file, so the
+        #       link is replaced rather than created inside the target.
+        #       When you point ln at a destination that is a symlink to a folder,
+        #       ln normally "dereferences" (follows) the symlink and places your
+        #       new link inside that target directory. Adding -n prevents that,
+        #       allowing you to overwrite the symlink itself when paired with -f (force).
+        ln -sfn "$src" "$dest"
+        # Report the link that was made.
+        echo "  linked $name -> $src"
+    fi
+
+    linked=$((linked + 1))
+done
+
+# Choose the right wording for the summary depending on the mode.
+if [[ $DRY_RUN -eq 1 ]]; then
+    verb="would link"
+else
+    verb="linked"
+fi
+
+# Print a one-line summary of what happened.
+echo "Done. ${PREFIX}${verb}: $linked, already linked: $skipped, conflicts: $conflicts"
+
+# If any conflicts were found, exit with status 2 so callers/scripts can detect it.
+if [[ $conflicts -gt 0 ]]; then
+    # Exit with the "finished, but with conflicts" status.
+    exit 2
+fi
