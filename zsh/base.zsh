@@ -17,6 +17,11 @@ setopt HIST_IGNORE_SPACE    # skip commands starting with a space
 setopt INC_APPEND_HISTORY   # write each command to the file immediately
 unsetopt SHARE_HISTORY      # don't pull other sessions' commands into this one
 
+# Default use vim. Fallback to nano
+export EDITOR="$(command -v vim || command -v nano)"
+# For historical reasons VISUAL is usually check before EDITOR
+export VISUAL="$EDITOR"
+
 # Aliases
 alias ls='eza --icons --group-directories-first'
 alias ll='eza -l --icons --group-directories-first --git'
