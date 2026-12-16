@@ -15,6 +15,9 @@
   co = commit
   st = status
   br = branch
+  # Rebase Interactive (ri) -- You dont need inner quotes around the $1 since you should just be passing numbers
+  # If you need it converted to a string, you need escaped quotes
+  ri = "!f() { git rebase -i HEAD~$1; }; f"
   showskip = !git ls-files -v | grep '^S'
   skip = update-index --skip-worktree
   delbr = branch -D
