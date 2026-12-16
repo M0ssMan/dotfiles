@@ -22,10 +22,12 @@ Thoughts on categories. The following is the priority list so if two exist, one 
 
 * FEATURE -- Feature development
 * FIX -- Fixing a bug
-* REFACTOR -- Any Prod code changes or updates that don't introduce anything new
-* TESTS -- Any code changes or updates that only touch testing files
-* CONFIG -- Changes that only involve config files (ie: package.json scripts etc)
-* DOCS -- Any changes to only docs or code comments
+* REVERT -- A rollback commit
+* CONFIG -- Changes like dependency updates, and changes to config files (ie: package.json etc)
+* REFACTOR -- Changes that don't introduce anything new, can include performance improvements
+* MINOR -- Small changes that would not cause a breakage, like code style, code comments, code cleanup
+* TESTS -- Changes that only touch testing files
+* DOCS -- Changes to docs
 
 ### Git Hub Stacks Workflow
 
