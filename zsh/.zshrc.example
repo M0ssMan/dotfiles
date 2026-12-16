@@ -1,0 +1,16 @@
+# .zshrc example. Pick one based on environment and copy and paste
+
+
+
+#       WORK
+if [ -d "$HOME/dev/dotfiles/zsh" ]; then
+  source "$HOME/dev/dotfiles/zsh/base.zsh"
+  source "$HOME/dev/dotfiles/zsh/work.zsh"
+fi
+
+
+
+#       PERSONAL
+if [ -d "$HOME/Code/dotfiles/zsh" ]; then
+  source "$HOME/dev/dotfiles/zsh/base.zsh"
+fi

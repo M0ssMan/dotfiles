@@ -1,0 +1,19 @@
+# .zprofile example. Pick one based on environment and copy and paste
+
+
+
+#       WORK
+if [ -d "$HOME/dev/dotfiles/zsh" ]; then
+    source "$HOME/dev/dotfiles/zsh/.zprofile-base"
+    source "$HOME/dev/dotfiles/zsh/.zprofile-work"
+fi
+
+
+
+#       PERSONAL
+if [ -f "$HOME/Code/dotfiles/zsh" ]; then
+    source "$HOME/Code/dotfiles/zsh/.zprofile-base"
+fi
+
+
+
