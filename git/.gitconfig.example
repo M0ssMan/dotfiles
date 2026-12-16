@@ -1,0 +1,20 @@
+# .gitconfig example. Pick one based on environment and copy and paste
+
+
+#       WORK
+[user]
+        name = Your Name
+        email = Your_Work_Email@outlook.com
+[include]
+        path = ~/dev/dotfiles/git/.gitconfig-base
+#       path = ~/dev/dotfiles/git/.gitconfig-work
+
+
+
+#       PERSONAL
+[user]
+        name = Your Name
+        email = Your_Email@.gmail.com
+[include]
+        path = ~/Code/dotfiles/git/.gitconfig-base
+#       path = ~/Coce/dotfiles/git/.gitconfig-personal
