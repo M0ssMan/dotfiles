@@ -41,8 +41,9 @@
         // Treats .plist extensions as XML files,
         // for proper syntax highlighting (added for Swift development).
         "*.plist": "xml",
-        ".zprofile-*": "shellscript",
-        ".gitconfig-*": "ini",
+        ".zprofile*": "shellscript",
+        ".zshrc*": "shellscript",
+        ".gitconfig*": "ini",
     },
     // Unlocks workbench colorCustomizations to allow for custom color themes and adjustments.
     "window.titleBarStyle": "custom",
@@ -79,6 +80,118 @@
     // Allow usage of the fun combined / special characters for coding etc
     // Only used on fonts that support it
     "editor.fontLigatures": true,
+    // One Monakai extension updated their theme and I didn't like the new highlighting
+    // This was what they recommended to add to revert it back to normal
+    "editor.semanticHighlighting.enabled": false,
+    "commit-message-editor.tokens": [
+        {
+            "label": "Type",
+            "name": "type",
+            "type": "enum",
+            "options": [
+                {
+                    "label": "DOCS",
+                    "description": "Documentation only changes"
+                },
+                {
+                    "label": "CONFIG",
+                    "description": "Changes to build systems, configs, or dependencies"
+                },
+                {
+                    "label": "FEATURE",
+                    "description": "A new feature"
+                },
+                {
+                    "label": "FIX",
+                    "description": "A bug fix"
+                },
+                {
+                    "label": "REFACTOR",
+                    "description": "A code change that neither fixes a bug nor adds a feature"
+                },
+                {
+                    "label": "REVERT"
+                },
+                {
+                    "label": "TEST",
+                    "description": "Adding missing tests or correcting existing tests"
+                },
+                {
+                    "label": "MINOR",
+                    "description": "Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)"
+                },
+                // {
+                //     "label": "PERF",
+                //     "description": "A code change that improves performance"
+                // },
+                // {
+                //     "label": "BUILD",
+                //     "description": "Changes that affect the build system or external dependencies (example scopes: gulp, broccoli, npm)"
+                // },
+                // {
+                //     "label": "CHORE",
+                //     "description": "Updating grunt tasks etc; no production code change"
+                // },
+                // {
+                //     "label": "CI",
+                //     "description": "Changes to our CI configuration files and scripts (example scopes: Travis, Circle, BrowserStack, SauceLabs)"
+                // },
+            ],
+            "description": "Type of changes"
+        },
+        {
+            "label": "Scope",
+            "name": "scope",
+            "description": "A scope may be provided to a commit’s type, to provide additional contextual information and is contained within parenthesis, e.g., \"feat(parser): add ability to parse arrays\".",
+            "type": "text",
+            "multiline": false,
+            "prefix": "(",
+            "suffix": ")"
+        },
+        {
+            "label": "Short description",
+            "name": "description",
+            "description": "Short description in the subject line.",
+            "type": "text",
+            "multiline": false
+        },
+        {
+            "label": "Body",
+            "name": "body",
+            "description": "Optional body",
+            "type": "text",
+            "multiline": true,
+            "lines": 5,
+            "maxLines": 10
+        },
+        {
+            "label": "Breaking change",
+            "name": "breaking_change",
+            "type": "boolean",
+            "value": "BREAKING CHANGE: ",
+            "default": false
+        },
+        {
+            "label": "Footer",
+            "name": "footer",
+            "description": "Optional footer",
+            "type": "text",
+            "multiline": true
+        }
+    ],
+    "commit-message-editor.dynamicTemplate": [
+        "{type}{scope} -- {description}",
+        "",
+        "{body}",
+        "",
+        "{breaking_change}{footer}"
+    ],
+    "commit-message-editor.view.defaultView": "form",
+    "commit-message-editor.view.saveAndClose": true,
+    "commit-message-editor.view.rulers": [
+        50,
+        72
+    ],
     //
     // =========================
     // ==  Personal Settings  ==
