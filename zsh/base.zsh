@@ -1,6 +1,4 @@
 # Created for 5.9
-source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # Adds the ability to use arrow keys to select suggetsion menu
 autoload -Uz compinit && compinit
@@ -17,10 +15,27 @@ setopt HIST_IGNORE_SPACE    # skip commands starting with a space
 setopt INC_APPEND_HISTORY   # write each command to the file immediately
 unsetopt SHARE_HISTORY      # don't pull other sessions' commands into this one
 
+# Explicity set where eza should look for its config (ie: theme.yml) file
+# Needs this for mac since eza defaults to looking in ~/Library/Application Support/eza/
+export EZA_CONFIG_DIR="$HOME/.config/eza"
+
 # Default use vim. Fallback to nano
 export EDITOR="$(command -v vim || command -v nano)"
 # For historical reasons VISUAL is usually checked before EDITOR
 export VISUAL="$EDITOR"
+
+# On Mac, brew installs go in /opt/homebrew/share on Apple Silicon
+# Linux distros use /usr/share
+# MacOS protects /usr/share path with System Integrity Protection
+# Change dir path based on the OS
+if [[ "$OSTYPE" == darwin* ]]; then
+  plugin_dir="$(brew --prefix)/share"
+else
+  plugin_dir="/usr/share"
+fi
+
+source "$plugin_dir/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$plugin_dir/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"  # keep this last
 
 # Aliases
 alias ls='eza --icons --group-directories-first'

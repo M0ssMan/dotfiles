@@ -12,5 +12,5 @@ fi
 
 #       PERSONAL
 if [ -d "$HOME/Code/dotfiles/zsh" ]; then
-  source "$HOME/dev/dotfiles/zsh/base.zsh"
+  source "$HOME/Code/dotfiles/zsh/base.zsh"
 fi
