@@ -1,1 +1,4 @@
+# Ignore macOS folder metadata files
 .DS_Store
+# Ignore macOS custom folder icons ("?" syntax matches a single char)
+Icon?
