@@ -20,6 +20,7 @@ $nodejs\
 $bun\
 $php\
 $java\
+$swift\
 $kotlin\
 $haskell\
 $python\
@@ -160,6 +161,11 @@ format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 
 [java]
 symbol = " "
+style = "bg:green"
+format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
+
+[swift]
+symbol = " "
 style = "bg:green"
 format = '[[ $symbol( $version) ](fg:crust bg:green)]($style)'
 
