@@ -3,11 +3,15 @@
 ## Required Installations
 * A Nerd Font (used FiraCode initially)
 * zsh (for Linux)
+* homebrew (for Mac)
 * ghostty (for Mac)
 * starship
 * eza
 * zsh-autosuggestions
 * zsh-syntax-highlighting
+
+> [!NOTE]
+> Use homebrew to install ghostty, starship, eza, and zsh plugins
 
 ## Getting Started
 
