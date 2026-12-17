@@ -66,6 +66,8 @@ If you ssh into another computer you may find it doesn't properly operate when
 using ghostty. This because the comptuer doesn't know the ghostty config / data
 Run the following command to pipe the ghostty terminal data to the remote computer
 
+[Ghostty ssh Details](https://ghostty.org/docs/features/ssh)
+
 ```
 infocmp -x xterm-ghostty | ssh user@host -- tic -x -
 ```
