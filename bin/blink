@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+# =============  BLINK (Binary Link)  =============
+
 # Purpose: look at each directory ONE level below a root directory, and if it
 # contains a `bin` directory, symlink every file in it into ~/.local/bin.
 # Conflicting names are reported and skipped rather than overwritten.
@@ -97,23 +99,8 @@ esac
 
 # -z is true for an empty string: no root was passed, so use the default.
 if [[ -z "$ROOT_DIR" ]]; then
-    # Start with the path this script was invoked as.
-    SCRIPT_PATH="${BASH_SOURCE[0]}"
-
-    # While that path is a symlink, follow it. This is a portable replacement
-    # for `readlink -f`, which older macOS versions don't support.
-    while [[ -L "$SCRIPT_PATH" ]]; do
-        # Remember the directory containing the symlink, as an absolute path.
-        link_dir="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
-        # Read where the symlink points (one hop only).
-        SCRIPT_PATH="$(readlink "$SCRIPT_PATH")"
-        # If the target was a relative path, make it absolute by prefixing
-        # the directory the symlink lived in.
-        [[ "$SCRIPT_PATH" != /* ]] && SCRIPT_PATH="$link_dir/$SCRIPT_PATH"
-    done
-
-    # Get the real, absolute directory containing the script (-P resolves symlinks in the path).
-    SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd -P)"
+    # Get script directory
+    SCRIPT_DIR=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
     # Default root: two levels above the script's directory.
     ROOT_DIR="$SCRIPT_DIR/../.."
 fi
