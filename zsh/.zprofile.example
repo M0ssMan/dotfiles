@@ -1,5 +1,7 @@
-# .zprofile example. Pick one based on environment and copy and paste
+# .zprofile example. Copy and paste lines based on environment
 
+#       MAC
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
 
 #       WORK
@@ -9,11 +11,8 @@ if [ -d "$HOME/dev/dotfiles/zsh" ]; then
 fi
 
 
-
 #       PERSONAL
 if [ -f "$HOME/Code/dotfiles/zsh" ]; then
     source "$HOME/Code/dotfiles/zsh/.zprofile-base"
 fi
-
-
 
