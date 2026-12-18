@@ -124,9 +124,13 @@ deleted = "\u200B"
 stashed = ""
 #ahead = ""
 #behind = ""
-ahead = "⇡"
-behind = "⇣"
-diverged = "⇕"
+# Updated to use nerd font nf-fa-arrows
+#ahead = "⇡"
+ahead = " "
+#behind = "⇣"
+behind = " "
+#diverged = "⇕"
+diverged = " "
 
 [nodejs]
 # symbol = ""
