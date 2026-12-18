@@ -25,19 +25,21 @@
   5. Drag and drop selected files to font book window
   6. Set the downloaded font as the font used for your terminal profile
 
-#### Link Theme Configs
+### Add Configuration Folders
 
 For Linux
 
 ```
-mkdir -p ~/.config/eza
+mkdir -p ~/.config/{eza, git}
 ```
 
 For mac
 
 ```
-mkdir -p ~/.config/{eza, ghostty}
+mkdir -p ~/.config/{eza, ghostty, git}
 ```
+
+#### Link Theme Configs
 
 Link Commands:
 
@@ -60,6 +62,18 @@ ln -s ~/Code/dotfiles/ghostty/config ~/.config/ghostty/config
 Using the `.zprofile.example` and `.zshrc.example` Copy and paste the provided
 code snippets into the actual `.zprofile` and `.zshrc` files
 
+
+### Git Setup
+
+Copy chosen code snippets from `.gitconfig.example`
+
+#### Add OS global gitignore
+
+Mac (example)
+
+```
+cp ~/Code/dotfiles/git/.gitignore-mac ~/.config/git/ignore
+```
 
 #### Ghostty
 
