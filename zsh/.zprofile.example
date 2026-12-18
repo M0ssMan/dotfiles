@@ -12,7 +12,7 @@ fi
 
 
 #       PERSONAL
-if [ -f "$HOME/Code/dotfiles/zsh" ]; then
+if [ -d "$HOME/Code/dotfiles/zsh" ]; then
     source "$HOME/Code/dotfiles/zsh/.zprofile-base"
 fi
 
